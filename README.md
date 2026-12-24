@@ -6,30 +6,35 @@ nettoyage, stockage PostgreSQL et prédiction du type de risque.
 
 ## Démarrage rapide
 
-Prérequis : Python 3.11, Git et un compte Neon (ou une autre base PostgreSQL).
+Prérequis : Python 3.11, Git et un compte Neon (base PostgreSQL du projet).
 
 ### 1. Récupérer le projet
 
-Cloner le dépôt, puis ouvrir un terminal dans son dossier.
+```powershell
+git clone https://github.com/Selma7369/radar-rappels.git
+cd radar-rappels
+```
 
 ### 2. Installer les dépendances
 
-```powershell
-python -m pip install -r requirements.txt
-```
-
-Un environnement virtuel est conseillé, mais pas obligatoire :
+Un environnement virtuel est conseillé, mais facultatif. Pour l'utiliser,
+lancer d'abord :
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
+Puis installer les dépendances :
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
 ### 3. Préparer la base
 
-L'équipe partage une base Neon : demander la chaîne de connexion en privé.
-Pour reproduire le projet ailleurs, créer un projet sur neon.com et copier sa
-chaîne de connexion. La table `fiches` est créée par le pipeline.
+Créer un projet sur [neon.com](https://neon.com) et copier sa chaîne de
+connexion. Le pipeline crée automatiquement la table `fiches`.
 
 ### 4. Créer le fichier `.env`
 
@@ -105,6 +110,7 @@ Licence Ouverte 2.0. Ce jeu ne contient que les produits ayant un code-barres.
 | Seuil 0,5 | 0,648 | 0,575 |
 | Seuils ajustés | 0,711 | 0,618 |
 
+La ligne « Seuil 0,5 » provient d'un essai préliminaire, antérieur à ce dépôt.
 ## Limites actuelles
 
 - Un seul découpage aléatoire.
