@@ -4,6 +4,7 @@ Lancement :  python -m src.entrainement
 """
 import json
 
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -15,6 +16,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import MultiLabelBinarizer
 
 from src.config import RACINE, TABLE, moteur
+from src.modele import FICHIER_MODELE, preparer_texte
 
 
 def main():
@@ -31,9 +33,7 @@ def main():
     mlb = MultiLabelBinarizer()
     Y = mlb.fit_transform(labels)
 
-    X = (fiches["categorie_produit"].fillna("") + " "
-         + fiches["sous_categorie_produit"].fillna("") + " "
-         + fiches["motif_rappel"])
+    X = preparer_texte(fiches)
 
     # Un même motif ne doit pas être dans deux ensembles à la fois
     groupes = fiches["motif_rappel"].str.lower().str.strip()
@@ -78,6 +78,14 @@ def main():
     (RACINE / "results").mkdir(exist_ok=True)
     (RACINE / "results" / "baseline.json").write_text(
         json.dumps(scores, indent=2), encoding="utf-8")
+
+    # Modèle évalué, enregistré pour la prédiction automatique
+    FICHIER_MODELE.parent.mkdir(exist_ok=True)
+    joblib.dump({"modele": modele, "seuils": seuils,
+                 "classes": list(mlb.classes_),
+                 "date": pd.Timestamp.now(tz="UTC").isoformat()},
+                FICHIER_MODELE, compress=3)
+    print(f"Modèle enregistré : {FICHIER_MODELE.stat().st_size / 1e6:.1f} Mo")
 
 
 if __name__ == "__main__":

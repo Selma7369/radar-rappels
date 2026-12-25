@@ -20,7 +20,7 @@ def controler(fiches, minimum=10_000, age_max_jours=30):
             problemes.append(f"{vides} valeurs vides dans {colonne}")
 
     dates = pd.to_datetime(fiches["date_publication"], utc=True,
-                           errors="coerce")
+                           errors="coerce", format="ISO8601")
     if dates.isna().any():
         problemes.append("dates de publication illisibles")
     elif len(dates):

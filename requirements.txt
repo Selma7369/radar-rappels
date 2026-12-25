@@ -1,6 +1,7 @@
 pandas
-numpy
-scikit-learn
+numpy==2.3.3
+scikit-learn==1.8.0
+joblib==1.5.3
 sqlalchemy
 psycopg[binary]
 python-dotenv
