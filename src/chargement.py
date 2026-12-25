@@ -2,6 +2,7 @@
 from sqlalchemy import inspect, text
 
 from src.config import TABLE, moteur
+from src.historique import comparer, enregistrer
 
 
 def charger(fiches):
@@ -14,7 +15,9 @@ def charger(fiches):
                 raise ValueError(
                     f"Chargement refusé : {len(fiches)} fiches contre "
                     f"{avant} en base (fichier incomplet ?)")
-            print(f"Nouvelles fiches (différence) : {len(fiches) - avant}")
+        # Comparer avant de remplacer la table
+        changements = comparer(connexion, fiches)
         fiches.to_sql(TABLE, connexion, if_exists="replace",
                       index=False, chunksize=1000)
+        enregistrer(connexion, changements, len(fiches))
     print(f"{len(fiches)} fiches enregistrées")
