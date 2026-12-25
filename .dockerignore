@@ -1,0 +1,7 @@
+# L'image ne doit contenir aucun secret
+.env
+**/.env
+.git
+.venv
+data
+**/__pycache__
