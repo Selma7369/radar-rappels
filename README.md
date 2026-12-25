@@ -74,6 +74,19 @@ publication de nouveaux rappels.
 - secret `DATABASE_URL`
 - variable `CSV_URL`
 
+## API de prédiction
+
+Avec Python :
+
+    python -m uvicorn src.api:app --reload
+
+Ou avec Docker :
+
+    docker build -t radar-rappels .
+    docker run --rm -p 8000:8000 radar-rappels
+
+Puis ouvrir http://127.0.0.1:8000/docs
+
 ## Organisation
 
 ```
