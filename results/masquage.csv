@@ -1,0 +1,19 @@
+risque,exemples_test,f1_avec_mots,f1_masque,perte
+escherichia coli shiga toxinogène (stec),77,0.922,0.405,0.517
+salmonella spp (agent responsable de la salmonellose),227,0.852,0.429,0.423
+listeria monocytogenes (agent responsable de la listériose),837,0.971,0.799,0.172
+produits phytosanitaires non autorisés,10,0.286,0.118,0.168
+dépassement des limites autorisées de pesticides,46,0.587,0.421,0.166
+autres contaminants chimiques,101,0.338,0.209,0.129
+classe rare,430,0.617,0.502,0.115
+substances allergisantes non déclarées,94,0.885,0.83,0.055
+autre risque,184,0.525,0.505,0.02
+autres contaminants biologiques,68,0.088,0.069,0.019
+choc électrique,30,0.699,0.699,0.0
+dépassement de seuils de sécurité,21,0.34,0.34,0.0
+"inertes (verre, métal, plastique, papier, textile…)",118,0.862,0.866,-0.004
+blessures,130,0.359,0.369,-0.01
+"défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement",41,0.414,0.427,-0.013
+risque chimique,207,0.679,0.694,-0.015
+présence de substance interdite,18,0.714,0.732,-0.018
+anomalie d'étiquetage,72,0.777,0.8,-0.023
