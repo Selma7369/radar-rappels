@@ -1,0 +1,19 @@
+risque,exemples_test,f1_avec_mots,f1_masque
+anomalie d'étiquetage,72,0.776,0.81
+autre risque,184,0.528,0.491
+autres contaminants biologiques,68,0.104,0.076
+autres contaminants chimiques,101,0.674,0.516
+blessures,130,0.398,0.381
+choc électrique,30,0.822,0.757
+classe rare,430,0.667,0.565
+"défaut de fabrication, défaut d'étanchéité (ex: micro fuites, thermoscellage défectueux) ou anomalies de conditionnement",41,0.566,0.581
+dépassement de seuils de sécurité,21,0.136,0.187
+dépassement des limites autorisées de pesticides,46,0.764,0.631
+escherichia coli shiga toxinogène (stec),77,0.941,0.645
+"inertes (verre, métal, plastique, papier, textile…)",118,0.875,0.885
+listeria monocytogenes (agent responsable de la listériose),837,0.959,0.772
+produits phytosanitaires non autorisés,10,0.182,0.278
+présence de substance interdite,18,0.387,0.444
+risque chimique,207,0.678,0.727
+salmonella spp (agent responsable de la salmonellose),227,0.918,0.395
+substances allergisantes non déclarées,94,0.887,0.88
