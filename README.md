@@ -114,7 +114,7 @@ Licence Ouverte 2.0. Ce jeu ne contient que les produits ayant un code-barres.
 - Découpage 80 / 20 sans motif commun entre entraînement et test.
 - Seuils de décision choisis sur une validation séparée.
 
-## Résultats de référence (24/12/2026)
+## Résultats de référence
 
 12 816 fiches, 25 classes.
 
