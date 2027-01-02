@@ -87,6 +87,22 @@ Ou avec Docker :
 
 Puis ouvrir http://127.0.0.1:8000/docs
 
+## Rappels similaires et dashboard
+
+```powershell
+python -m src.embeddings                      # vecteurs des motifs (pgvector)
+python -m src.similaires "morceaux de verre"  # recherche par le sens
+python -m src.clusters                        # groupes de rappels proches
+python -m streamlit run dashboard.py          # dashboard
+```
+
+- Les vecteurs et les groupes sont dans des tables séparées de `fiches`.
+- Modèle : `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensions).
+- Groupes : KMeans, avec le nombre de groupes choisi par la silhouette.
+- Chaque jour, les nouvelles fiches rejoignent le groupe existant le plus proche.
+  `python -m src.clusters --recalculer` refait tous les groupes.
+- `results/verification_clusters.csv` : exemples à vérifier à la main.
+
 ## Organisation
 
 ```
@@ -97,6 +113,10 @@ src/
   chargement.py     écriture dans PostgreSQL
   pipeline.py       enchaîne les trois étapes
   entrainement.py   modèle de référence
+  embeddings.py     vecteurs des motifs
+  similaires.py     recherche de rappels proches
+  clusters.py       groupes de rappels proches
+dashboard.py        dashboard Streamlit
 ```
 
 ## Données

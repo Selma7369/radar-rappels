@@ -10,3 +10,5 @@ pytest
 fastapi==0.168.4
 httpx==0.29.0
 uvicorn==0.58.0
+fastembed==0.10.0
+streamlit==1.69.0
