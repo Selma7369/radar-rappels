@@ -19,3 +19,9 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           CSV_URL: ${{ vars.CSV_URL }}
+      - run: python -m src.embeddings
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - run: python -m src.clusters
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
